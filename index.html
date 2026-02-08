@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine</title>
+    <style>
+        body {
+            background-color: pink;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 50px;
+            text-align: center;
+        }
+
+        button {
+            color: black;
+            font-size: 15px;
+            padding: 5px;
+        }
+        div {
+    text-align: center; /* centers text and inline elements */
+    margin-top: 50px;   /* optional spacing para hindi dikit sa taas */
+}
+
+#Yes {
+    background-color: green;
+    animation: pulse 0.5s infinite;
+    margin: 20px; /* para may space sa paligid */
+}
+
+#No {
+    background-color: red;
+    position: fixed;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+}
+
+        #Yes {
+            background-color: green;
+            animation: pulse 0.5s infinite;
+        }
+
+        #Yes:hover {
+            background-color: darkgreen;
+        }
+
+        #No {
+            background-color: red;
+            position: fixed;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        #popup {
+            display: none; /* default hidden */
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .popup-content img {
+            width: 200px;
+            max-width: 80%;
+            border-radius: 10px;
+        }
+
+        .popup-content button {
+            margin-top: 10px;
+            padding: 5px 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Will you be my valentine?❤️</h1>
+        <button id="Yes">Yes!</button>
+        <button id="No">No</button>
+    </div>
+
+    <div id="popup">
+        <div class="popup-content">
+            <img src="love.jpg" alt="Love">
+            <p>yieeeeee kahiya see u🙈</p>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const popup = document.getElementById("popup");
+
+        document.getElementById("Yes").addEventListener("click", function () {
+            popup.style.display = "flex"; // show popup
+        });
+
+        function closePopup() {
+            popup.style.display = "none"; // hide popup
+        }
+
+        const b = document.getElementById("No");
+
+        b.addEventListener("mouseenter", change);
+        b.addEventListener("touchstart", change);
+
+        function change() {
+            const padding = 40;
+            const maxX = document.documentElement.clientWidth - b.offsetWidth - padding;
+            const maxY = document.documentElement.clientHeight - b.offsetHeight - padding;
+
+            b.style.left = Math.random() * maxX + "px";
+            b.style.top = Math.random() * maxY + "px";
+        }
+    </script>
+</body>
+
+</html>
